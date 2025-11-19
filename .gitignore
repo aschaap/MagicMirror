@@ -68,6 +68,10 @@ Temporary Items
 !/css/roboto.css
 !/css/font-awesome.css
 
+# Ignore generated legacy build files (can be regenerated with npm run build:legacy)
+/js-legacy/
+/css/main.legacy.css
+
 # Ignore users config file but keep the sample.
 /config/*
 !/config/config.js.sample

@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+  <head>
+    <title>MagicMirror²</title>
+    <meta name="google" content="notranslate" />
+    <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
+
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+    <link rel="stylesheet" type="text/css" href="css/main.legacy.css" />
+    <link rel="stylesheet" type="text/css" href="css/roboto.css" />
+    <link rel="stylesheet" type="text/css" href="node_modules/animate.css/animate.min.css" />
+    <!-- custom.css is loaded by the loader.js to make sure it's loaded after the module css files. -->
+
+    <script type="text/javascript">
+      window.mmVersion = "#VERSION#";
+      window.mmTestMode = "#TESTMODE#";
+    </script>
+  </head>
+  <body>
+    <div class="region fullscreen below"><div class="container"></div></div>
+    <div class="region top bar">
+      <div class="container"></div>
+      <div class="region top left"><div class="container"></div></div>
+      <div class="region top center"><div class="container"></div></div>
+      <div class="region top right"><div class="container"></div></div>
+    </div>
+    <div class="region upper third"><div class="container"></div></div>
+    <div class="region middle center"><div class="container"></div></div>
+    <div class="region lower third">
+      <div class="container"><br /></div>
+    </div>
+    <div class="region bottom bar">
+      <div class="container"></div>
+      <div class="region bottom left"><div class="container"></div></div>
+      <div class="region bottom center"><div class="container"></div></div>
+      <div class="region bottom right"><div class="container"></div></div>
+    </div>
+    <div class="region fullscreen above"><div class="container"></div></div>
+
+    <!-- Load polyfills first for iPad 3 / iOS 9 compatibility -->
+    <script type="text/javascript" src="js/polyfills.js"></script>
+
+    <!-- Load core-js and regenerator-runtime for ES6+ feature support -->
+    <script type="text/javascript" src="node_modules/core-js/stable/index.js"></script>
+    <script type="text/javascript" src="node_modules/regenerator-runtime/runtime.js"></script>
+
+    <!-- Load application scripts (transpiled versions from js-legacy folder) -->
+    <script type="text/javascript" src="socket.io/socket.io.js"></script>
+    <script type="text/javascript" src="node_modules/nunjucks/browser/nunjucks.min.js"></script>
+    <script type="text/javascript" src="js-legacy/defaults.js"></script>
+    <script type="text/javascript" src="#CONFIG_FILE#"></script>
+    <script type="text/javascript" src="js-legacy/vendor.js"></script>
+    <script type="text/javascript" src="modules/default/defaultmodules.js"></script>
+    <script type="text/javascript" src="modules/default/utils.js"></script>
+    <script type="text/javascript" src="js-legacy/logger.js"></script>
+    <script type="text/javascript" src="translations/translations.js"></script>
+    <script type="text/javascript" src="js-legacy/translator.js"></script>
+    <script type="text/javascript" src="js-legacy/class.js"></script>
+    <script type="text/javascript" src="js-legacy/module.js"></script>
+    <script type="text/javascript" src="js-legacy/loader.js"></script>
+    <script type="text/javascript" src="js-legacy/socketclient.js"></script>
+    <script type="text/javascript" src="js-legacy/animateCSS.js"></script>
+    <script type="text/javascript" src="js-legacy/positions.js"></script>
+    <script type="text/javascript" src="js-legacy/main.js"></script>
+  </body>
+</html>

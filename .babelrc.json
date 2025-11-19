@@ -1,0 +1,15 @@
+{
+	"presets": [
+		[
+			"@babel/preset-env",
+			{
+				"targets": {
+					"ios": "9"
+				},
+				"useBuiltIns": "usage",
+				"corejs": 3
+			}
+		]
+	],
+	"ignore": ["js/electron.js", "js/app.js", "js/server.js", "js/server_functions.js", "js/node_helper.js", "js/check_config.js", "js/utils.js"]
+}

@@ -97,8 +97,9 @@ function Server (config) {
 
 			app.use(helmet(config.httpHeaders));
 			app.use("/js", express.static(__dirname));
+			app.use("/js-legacy", express.static(path.resolve(`${global.root_path}/js-legacy`)));
 
-			let directories = ["/config", "/css", "/modules", "/node_modules/animate.css", "/node_modules/@fontsource", "/node_modules/@fortawesome", "/translations", "/tests/configs", "/tests/mocks"];
+			let directories = ["/config", "/css", "/modules", "/node_modules/animate.css", "/node_modules/@fontsource", "/node_modules/@fortawesome", "/node_modules/core-js", "/node_modules/regenerator-runtime", "/translations", "/tests/configs", "/tests/mocks"];
 			for (const [key, value] of Object.entries(vendor)) {
 				const dirArr = value.split("/");
 				if (dirArr[0] === "node_modules") directories.push(`/${dirArr[0]}/${dirArr[1]}`);

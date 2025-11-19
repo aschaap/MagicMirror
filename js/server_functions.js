@@ -102,12 +102,57 @@ function geExpectedReceivedHeaders (url) {
 }
 
 /**
+ * Detects if the request is from an old browser that needs legacy compatibility
+ * @param {Request} req - the request
+ * @returns {boolean} true if legacy mode should be used
+ */
+function needsLegacyMode (req) {
+	const userAgent = req.headers["user-agent"] || "";
+
+	// Detect iOS 9 and below (iPad 3 maximum is iOS 9.3.5)
+	const iosMatch = userAgent.match(/OS (\d+)_/);
+	if (iosMatch) {
+		const iosVersion = parseInt(iosMatch[1], 10);
+		if (iosVersion <= 9) {
+			return true;
+		}
+	}
+
+	// Detect very old Android versions (4.x and below)
+	const androidMatch = userAgent.match(/Android (\d+)\./);
+	if (androidMatch) {
+		const androidVersion = parseInt(androidMatch[1], 10);
+		if (androidVersion <= 4) {
+			return true;
+		}
+	}
+
+	// Detect old Safari versions (9 and below)
+	const safariMatch = userAgent.match(/Version\/(\d+)\./);
+	if (safariMatch && userAgent.includes("Safari") && !userAgent.includes("Chrome")) {
+		const safariVersion = parseInt(safariMatch[1], 10);
+		if (safariVersion <= 9) {
+			return true;
+		}
+	}
+
+	// Check for explicit legacy mode query parameter
+	if (req.query && req.query.legacy === "true") {
+		return true;
+	}
+
+	return false;
+}
+
+/**
  * Gets the HTML to display the magic mirror.
  * @param {Request} req - the request
  * @param {Response} res - the result
  */
 function getHtml (req, res) {
-	let html = fs.readFileSync(path.resolve(`${global.root_path}/index.html`), { encoding: "utf8" });
+	// Determine which HTML file to serve
+	const htmlFile = needsLegacyMode(req) ? "index.legacy.html" : "index.html";
+	let html = fs.readFileSync(path.resolve(`${global.root_path}/${htmlFile}`), { encoding: "utf8" });
 	html = html.replace("#VERSION#", global.version);
 	html = html.replace("#TESTMODE#", global.mmTestMode);
 
